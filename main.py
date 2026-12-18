@@ -1,11 +1,10 @@
 from pathlib import Path
 
-# Under 25 words, fired off to the boss two hours late: the
-# alarm lost the argument and moved out.
+# Under 25 words, fired off to the boss two hours late:
+# Grandma escalated to the church ladies, prayers included.
 LINE = (
-    "Boss, my alarm and I had a disagreement. It lost, then "
-    "quietly moved out. I'm awake, negotiating with coffee, "
-    "there in 20."
+    "Boss, Grandma told the church ladies I'm 'very busy.' "
+    "They prayed by name. I slept through it. There in 20."
 )
 
 
@@ -14,8 +13,10 @@ def main() -> None:
         raise ValueError("line must be 1 to 180 characters")
     if len(LINE.split()) >= 25:
         raise ValueError("message must stay under 25 words")
-    if "alarm" not in LINE:
-        raise ValueError("the alarm takes the blame")
+    if "church ladies" not in LINE or "prayed by name" not in LINE:
+        raise ValueError("the escalation is the excuse")
+    if not LINE.endswith("There in 20."):
+        raise ValueError("boss needs the ETA")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
